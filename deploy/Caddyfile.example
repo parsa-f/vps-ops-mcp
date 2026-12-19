@@ -1,0 +1,27 @@
+{
+	# Enable h1 if your MCP client proxy has HTTP/2 SSE compatibility issues
+	servers {
+		protocols h1
+	}
+}
+
+ops.example.com {
+	@mcp_oauth {
+		path /mcp* /.well-known/oauth-protected-resource* /.well-known/oauth-authorization-server* /.well-known/openid-configuration* /oauth/*
+	}
+
+	handle @mcp_oauth {
+		reverse_proxy 127.0.0.1:8090 {
+			# Required for low-latency Streamable HTTP / SSE streaming
+			flush_interval -1
+			transport http {
+				read_buffer 0
+				write_buffer 0
+			}
+		}
+	}
+
+	handle {
+		respond "VPS Ops MCP Gateway" 200
+	}
+}

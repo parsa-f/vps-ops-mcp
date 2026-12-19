@@ -1,0 +1,28 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Runtime State & Databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+oauth_state*.json
+jobs/
+data/
+*.log
+
+# Backups & Local Artifacts
+*.bak*
+*.tmp
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store

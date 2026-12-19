@@ -1,0 +1,19 @@
+[Unit]
+Description=VPS Ops MCP Server (Streamable HTTP + OAuth 2.1 + LoopGuard)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=deploy
+Group=deploy
+WorkingDirectory=/opt/vps-ops-mcp
+EnvironmentFile=/opt/vps-ops-mcp/.env
+ExecStart=/opt/vps-ops-mcp/.venv/bin/python /opt/vps-ops-mcp/server.py
+Restart=always
+RestartSec=3
+# Set to true when OPS_ENABLE_ROOT_TOOLS=false (recommended default)
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

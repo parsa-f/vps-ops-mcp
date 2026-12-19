@@ -1,0 +1,20 @@
+services:
+  vps-ops-mcp:
+    build: .
+    container_name: vps_ops_mcp
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      OPS_HOST: 0.0.0.0
+      OPS_PORT: 8090
+      OPS_ENABLE_ROOT_TOOLS: "false"
+    ports:
+      - "127.0.0.1:8090:8090"
+    volumes:
+      - ./jobs:/app/jobs
+      - ./data:/app/data
+      - ${APPS_ROOT:-/srv/apps}:${APPS_ROOT:-/srv/apps}
+      # Uncomment only if you explicitly want container management via Docker socket:
+      # - /var/run/docker.sock:/var/run/docker.sock
+    mem_limit: 256m
